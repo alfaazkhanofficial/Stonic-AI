@@ -1,0 +1,2 @@
+# Third-party notices (summary — regenerate with `npx license-checker` / `pip-licenses` before release)
+Electron (MIT) · React, React DOM (MIT) · Vite (MIT) · Mermaid (MIT) · lucide-react (ISC) · ws (MIT) · @fontsource/inter (OFL-1.1, Inter) · @fontsource/jetbrains-mono (OFL-1.1) · FastAPI (MIT) · Uvicorn (BSD-3) · Pydantic (MIT) · httpx (BSD-3) · NumPy (BSD-3) · psutil (BSD-3) · cryptography (Apache-2.0/BSD) · google-genai (Apache-2.0) · sounddevice (MIT) · mss (MIT) · PyAutoGUI (BSD-3) · Pillow (HPND). Full license texts ship inside each package.

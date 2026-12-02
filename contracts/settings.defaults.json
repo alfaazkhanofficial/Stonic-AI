@@ -1,0 +1,76 @@
+{
+  "$comment": "Authoritative defaults/shape of persisted settings (extends the spec-pack schema with voice/limits/ui sections). Validation lives in backend/stonic/settings.py.",
+  "defaults": {
+    "schemaVersion": 1,
+    "providers": {
+      "nemotron": {
+        "endpoint": "https://integrate.api.nvidia.com/v1",
+        "modelId": "",
+        "timeoutSeconds": 120,
+        "streaming": true,
+        "toolCalls": false,
+        "maxTokens": 4096,
+        "temperature": 0.6
+      },
+      "geminiLive": {
+        "modelId": "",
+        "voice": "Puck",
+        "inputDeviceId": null,
+        "outputDeviceId": null,
+        "vadSensitivity": "medium",
+        "allowInterruption": true
+      },
+      "tavily": {
+        "searchDepth": "basic",
+        "maxResults": 5,
+        "includeDomains": [],
+        "excludeDomains": []
+      },
+      "embeddings": {
+        "provider": "none",
+        "endpoint": "",
+        "modelId": "",
+        "dimensions": 0,
+        "vectorStorePath": ""
+      }
+    },
+    "memory": {
+      "automatic": true,
+      "retentionDays": null,
+      "excludeSensitive": true,
+      "categories": [
+        "semantic",
+        "episodic",
+        "preference",
+        "task_outcome"
+      ]
+    },
+    "computerUse": {
+      "enabled": false,
+      "screenObservation": false,
+      "overlaysEnabled": true,
+      "activityPillEnabled": true,
+      "screenOutlineEnabled": true,
+      "customCursorEnabled": true,
+      "monitorIndex": 0,
+      "emergencyStopShortcut": "CommandOrControl+Alt+Shift+S"
+    },
+    "startup": {
+      "launchAtLogin": false,
+      "startAgentOnLaunch": false
+    },
+    "limits": {
+      "maxConcurrentTasks": 2,
+      "maxConcurrentSubagents": 3,
+      "stepTimeoutSeconds": 120,
+      "maxStepRetries": 2,
+      "maxAgentIterations": 8,
+      "maxOutputChars": 20000
+    },
+    "ui": {
+      "reducedMotion": false,
+      "autoConnectOnSend": true,
+      "activeAgent": "main"
+    }
+  }
+}

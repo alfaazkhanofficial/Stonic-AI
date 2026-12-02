@@ -1,0 +1,7 @@
+-r requirements.txt
+pywinauto>=0.6.8      # UI Automation
+pywin32>=306          # Store/UWP app discovery (Shell.Application)
+mss>=9.0              # screenshots, multi-monitor
+pyautogui>=0.9.54     # mouse/keyboard (FAILSAFE: move mouse to a screen corner to abort)
+pillow>=10.0
+pytesseract>=0.3.10   # optional OCR (needs Tesseract installed)

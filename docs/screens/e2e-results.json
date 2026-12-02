@@ -1,0 +1,196 @@
+{
+  "at": "2026-12-01T09:34:02.838Z",
+  "electron": "33.4.11",
+  "results": [
+    {
+      "name": "service becomes ready (real Python agent)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "renderer isolation: no require/process/Buffer",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "IPC rejects non-/v1 and traversal paths",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "renderer cannot reach the agent directly (CSP connect-src none)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "orb canvas present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "click START AI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "start without a model -> ERROR with actionable reason",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "button returns to START AI (not falsely active)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "provider test connection works",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "start -> READY (text only), never LISTENING without a real mic",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reason explains how to enable voice",
+      "pass": true,
+      "detail": "• READY · TEXT ONLY •\nText only - add a Gemini Live key and model in Settings > Providers for voice\nSTOP AI"
+    },
+    {
+      "name": "button now says STOP AI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "chat reply rendered in the panel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "task executed for real: file exists on disk",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "task shows COMPLETED in the task list",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "TASKS tab lists the task",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "activity pill window appears while a task runs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "screen outline window appears during computer control",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "pill shows the real step text",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "outline covers the whole display",
+      "pass": true,
+      "detail": "[{\"x\":0,\"y\":0,\"width\":1919,\"height\":1079},{\"x\":0,\"y\":0,\"width\":1920,\"height\":1080}]"
+    },
+    {
+      "name": "overlays are click-through, always on top, not focusable",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "click ripple rendered at the action position",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "overlays disappear when the task ends",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "pill stays hidden when switched off in Settings (outline still shows)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Allow/Deny dialog appears for a sensitive step",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "nothing was written before approval",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "after Allow the action runs and the dialog closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Visual Hub renders the diagram (mermaid SVG)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Memory page opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Soul page opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Skills page opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Settings page opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Providers: Nemotron, Gemini Live, Tavily present; no embeddings card",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "System Status shows real metrics and the three providers",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "memory/notes/soul/skills/tools endpoints reachable through IPC",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stop returns to STOPPED / SYSTEM STANDBY",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "button reads START AI after stop",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "all overlays hidden after stop",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

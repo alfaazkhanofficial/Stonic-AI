@@ -1,0 +1,35 @@
+STONIC AI — sounddevice packaging fix
+======================================
+
+PATCH ONLY: not the full project and not an installer.
+
+Why
+---
+The voice backend imports `sounddevice`, but the release bundle did not explicitly
+declare and collect it. `sounddevice` uses the native PortAudio library, so it must
+be included and tested in the packaged Windows build.
+
+Files
+-----
+- backend/requirements.txt
+- package.json
+- PATCH-INSTRUCTIONS.txt
+
+Apply
+-----
+1. Back up the matching files in your STONIC source project.
+2. Extract this ZIP into the project root, preserving paths and overwriting matching files.
+3. Build on Windows:
+
+   Set-ExecutionPolicy -Scope Process Bypass
+   .\scripts\build-windows-installer.ps1
+
+4. Install the newly built app and retry the voice test.
+
+Important
+---------
+This patch declares `sounddevice` and explicitly collects it with PyInstaller. It does not
+prove the native PortAudio binary is bundled correctly on your machine. If the next error
+mentions `PortAudio`, `libportaudio`, `_sounddevice`, or a DLL load failure, send the exact
+traceback. Do not fix the installed app by randomly pip-installing into system Python;
+rebuild the bundled backend instead.

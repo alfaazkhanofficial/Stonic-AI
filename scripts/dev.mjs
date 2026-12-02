@@ -1,3 +1,6 @@
-import { spawn } from 'node:child_process';import { createRequire } from 'node:module';import path from 'node:path';const require=createRequire(import.meta.url);const {startBackend,root}=require('./runtime.cjs');let backend,frontend,stopping=false;
-async function stop(code=0){if(stopping)return;stopping=true;frontend?.kill();await backend?.stop();process.exit(code);}process.on('SIGINT',()=>void stop());process.on('SIGTERM',()=>void stop());
-try{backend=startBackend(Number(process.env.STONIC_PORT||8765),stage=>console.log(`[STONIC] ${stage}`));await backend.ready();frontend=spawn(process.execPath,[path.join(root,'node_modules/vite/bin/vite.js')],{cwd:root,env:backend.frontendEnv,windowsHide:true,stdio:'inherit'});frontend.on('exit',code=>{if(!stopping)void stop(code||0);});backend.child.on('exit',()=>{if(!stopping)void stop(1);});console.log('STONIC development workspace is starting. Press Ctrl+C to stop both services.');}catch(error){console.error(error.message);await stop(1);}
+// Dev: rebuild renderer on change + run Electron against the same secure CSP as production.
+import { spawn } from "node:child_process";
+const run = (cmd, args, opts = {}) => spawn(cmd, args, { stdio: "inherit", shell: process.platform === "win32", ...opts });
+await new Promise((r) => run("npm", ["run", "build:electron"]).on("exit", r));
+const watch = run("npx", ["vite", "build", "--watch"]);
+setTimeout(() => { const e = run("npx", ["electron", "."]); e.on("exit", () => { watch.kill(); process.exit(0); }); }, 6000);

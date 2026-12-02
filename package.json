@@ -1,32 +1,86 @@
 {
-  "name": "stonic-v3",
+  "name": "stonic-ai",
+  "productName": "Stonic AI",
+  "version": "1.0.0",
+  "description": "STONIC Gen 1 — voice-first autonomous Windows desktop AI agent",
+  "main": "dist-electron/main.js",
   "private": true,
-  "version": "0.3.0",
-  "type": "module",
-  "main": "desktop/main.cjs",
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "build": "tsc -b && vite build",
-    "start": "electron .",
-    "desktop": "electron .",
-    "test:ui": "playwright test",
-    "typecheck": "tsc -b",
-    "start:build": "npm run build && electron ."
+    "build:renderer": "vite build",
+    "build:electron": "node scripts/build-electron.mjs",
+    "build": "npm run build:renderer && npm run build:electron",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p electron/tsconfig.json",
+    "test": "vitest run",
+    "test:backend": "cd backend && python -m pytest tests/test_gen1_api.py -q && python tests/legacy_backend_suite.py",
+    "agent:freeze": "pyinstaller --noconfirm --clean --onedir --name stonic-agent --distpath dist-agent --workpath build/pyinstaller --specpath build/pyinstaller --paths backend --collect-all google.genai --collect-all numpy --collect-all sounddevice --hidden-import sounddevice --hidden-import _sounddevice --hidden-import stonic_agent.gen1_api --hidden-import stonic_agent.voice_live backend/run_agent.py",
+    "dist": "npm run build && npm run agent:freeze && electron-builder --win nsis"
   },
   "dependencies": {
-    "lucide-react": "^0.577.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "@fontsource/inter": "^5.1.0",
+    "@fontsource/jetbrains-mono": "^5.1.0",
+    "lucide-react": "^0.460.0",
+    "mermaid": "^11.4.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "ws": "^8.18.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.58.0",
-    "@types/node": "^22.19.0",
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0",
-    "@vitejs/plugin-react": "^5.1.0",
-    "agent-browser": "0.27.0",
-    "electron": "^44.4.5",
-    "typescript": "^5.9.0",
-    "vite": "^7.3.0"
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@types/ws": "^8.5.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.24.0",
+    "jsdom": "^25.0.0",
+    "typescript": "^5.6.0",
+    "vite": "^5.4.0",
+    "vitest": "^2.1.0",
+    "@testing-library/react": "^16.0.0"
+  },
+  "build": {
+    "appId": "ai.stonic.gen1",
+    "productName": "Stonic AI",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**",
+      "dist-electron/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "dist-agent/stonic-agent",
+        "to": "agent",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "THIRD_PARTY_NOTICES.md",
+        "to": "THIRD_PARTY_NOTICES.md"
+      },
+      {
+        "from": "PRIVACY.md",
+        "to": "PRIVACY.md"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "perMachine": false
+    }
   }
 }

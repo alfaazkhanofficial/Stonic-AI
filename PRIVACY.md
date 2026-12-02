@@ -1,0 +1,5 @@
+# Stonic AI — Privacy & data flow
+**Stored locally** under `%LOCALAPPDATA%\Stonic AI`: settings, conversations, memory (SQLite, keyword search), tasks, skills, logs, artifacts, backups. API keys are kept in the OS credential store (Windows Credential Manager, current user) — never in the database, settings or logs.
+**Sent to third parties only when you configure and use them:** Nemotron endpoint (prompts, retrieved memories, tool results) · Gemini Live (microphone audio while the AI is running, spoken replies) · Tavily (search queries).
+**Never:** silent cloud sync, telemetry, or raw audio retention. Microphone audio is held in memory only. Logs and diagnostics are redacted (keys, bearer tokens, card numbers). Diagnostics export is a preview-then-save action.
+**Controls:** Settings → Memory (disable, retention, categories, export, clear all; secret-looking text is never stored), Settings → PC control (off by default), Stop AI / emergency shortcut. The agent never starts listening unless you press START AI or enable "start on launch" (off by default).

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # S.T.O.N.I.C V2
 
 > **A personal AI assistant for Windows — built to interact with your computer, understand your requests, and evolve toward a more capable digital assistant.**
@@ -928,3 +929,53 @@ Engineered to evolve.**
 ## STONIC
 
 **S.T.O.N.I.C — Personal AI Assistant for Windows**
+=======
+# Stonic AI (combined build)
+
+This project is two Stonic builds combined:
+
+| Part | Comes from | What it is |
+|---|---|---|
+| **Backend** | `stonic-ai.zip` | Python agent: planner, durable task scheduler with dependency/parallelism and verification, sub-agents, tool registry (files, web, desktop, windows), memory (SQLite FTS5), OpenAI-compatible model client, secret redaction |
+| **Frontend** | `stonic-gen1.zip` | Electron shell + React UI: orb, dashboard, chat, tasks, Visual Hub, Memory / Skills / Soul / Status / Logs / Settings pages |
+| **Overlays** | `stonic-ai.zip` look | Activity pill, screen outline and click ripple (Electron windows driven by real task events) |
+| **Voice** | Gen1 engine | Gemini Live (mic capture, session, barge-in, reconnect) running inside the Python backend |
+
+```
+electron/   shell: supervises the Python agent, secure IPC, shortcut, STONIC pill + outline overlays
+src/        React UI (Gen 1 design)
+backend/
+  stonic_agent/      the agent core (stonic-ai)
+    gen1_api.py      the /v1 + /v1/events contract the UI speaks (translation layer only; owns no state)
+    voice_live.py    Gemini Live voice engine (ported from Gen 1)
+    skills.py        skill manager (validate -> isolate -> register as a tool)
+    tools/diagram.py Visual Hub tool (Mermaid)
+  tests/             test_gen1_api.py (merged contract, 17 tests) + legacy_backend_suite.py (original 27 checks)
+scripts/    build, dev, e2e (real Electron + real Python)
+```
+
+## Run (Windows)
+```
+python -m venv .venv && .venv\Scripts\activate
+pip install -r backend\requirements.txt -r backend\requirements-windows.txt
+npm install
+set STONIC_PYTHON=%CD%\.venv\Scripts\python.exe
+npm start
+```
+Then **Settings -> Providers**: set the Nemotron endpoint, model ID and API key, press *Test connection*. Add a Gemini Live API key, press *Test connection* and click a model your key can use to enable voice. Press **START AI**.
+
+## Behaviour you should know about
+* **PC control and screen observation are OFF by default** (Settings -> PC control). While off, the PC tools are reported unavailable, so the planner is never offered them and the scheduler refuses them.
+* **Sensitive steps ask first**: an Allow / Deny bar appears and nothing runs until you choose.
+* The orb says **LISTENING only after real microphone frames arrive**. No Gemini key / voice off -> `READY · TEXT ONLY`. A voice failure is shown as DEGRADED with the reason; text keeps working.
+* Memory search is keyword (FTS5). There is no vector/embedding store in this backend, so that settings card was removed.
+* Skills are validated (manifest, static checks, example run) and run in a separate process with a scrubbed environment. That is **not** an OS sandbox.
+
+## Tests
+```
+npm run typecheck && npm test                 # TypeScript + UI unit tests
+cd backend && python -m pytest tests/test_gen1_api.py -q && python tests/legacy_backend_suite.py
+bash scripts/run-e2e.sh                       # real Electron + real agent (needs xvfb on Linux)
+```
+See **BUILD_REPORT.md** for exactly what is verified and what is not.
+>>>>>>> 89e009c (Update STONIC AI)
